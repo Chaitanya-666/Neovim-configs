@@ -4,6 +4,7 @@ return {
   -- Git signs
   {
     'lewis6991/gitsigns.nvim',
+    tag = "v1.0.1", -- Stable release compatible with Neovim 0.10.0
     event = { "BufReadPre", "BufNewFile" },
     opts = {
       signs = {

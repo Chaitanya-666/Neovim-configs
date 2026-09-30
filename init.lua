@@ -14,6 +14,11 @@ vim.validate = function(...)
   return orig_validate({ [name] = { val, validator, optional } })
 end
 
+-- Polyfill vim.api.nvim__ns_set for Neovim 0.10 compatibility (prevents crashes in decoration providers)
+if not vim.api.nvim__ns_set then
+  vim.api.nvim__ns_set = function(...) end
+end
+
 -- Load core modules
 require("core.options")
 require("core.keymaps")
