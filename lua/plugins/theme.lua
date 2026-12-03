@@ -73,6 +73,18 @@ return {
           },
           lsp_trouble = true,
           which_key = true,
+          blink_cmp = true,
+          snacks = { enabled = true },
+          noice = true,
+          mason = true,
+          flash = true,
+          rainbow_delimiters = true,
+          diffview = true,
+          render_markdown = true,
+          dap = true,
+          dap_ui = true,
+          aerial = true,
+          grug_far = true,
         },
       })
       -- Auto-detect Celestia Shell theme, fallback to Catppuccin

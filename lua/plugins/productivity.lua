@@ -1,59 +1,63 @@
 -- ~/.config/nvim/lua/plugins/productivity.lua
 
 return {
-  -- Todo comments
+  -- TODO / FIXME / HACK / NOTE highlighting + search
   {
     "folke/todo-comments.nvim",
     dependencies = { "nvim-lua/plenary.nvim" },
+    event = { "BufReadPost", "BufNewFile" },
     opts = {},
-    event = "BufRead",
     keys = {
-      { "]t", function() require("todo-comments").jump_next() end, desc = "Next todo comment" },
-      { "[t", function() require("todo-comments").jump_prev() end, desc = "Previous todo comment" },
-      { "<leader>xt", "<cmd>TodoTelescope<cr>", desc = "Todo (Telescope)" },
+      { "]t", function() require("todo-comments").jump_next() end, desc = "Next todo" },
+      { "[t", function() require("todo-comments").jump_prev() end, desc = "Prev todo" },
+      { "<leader>ft", "<cmd>TodoTelescope<cr>", desc = "Todos" },
+      { "<leader>xt", "<cmd>Trouble todo toggle<cr>", desc = "Todos (Trouble)" },
     },
   },
 
-  -- clever-f (repeats f/F/t/T jumps using f and F)
-  {
-    "rhysd/clever-f.vim",
-    event = "VeryLazy",
-  },
+  -- gc / gcc comment (built into Neovim); this fixes the comment style inside JSX/TSX, Vue, etc.
+  { "folke/ts-comments.nvim", event = "VeryLazy", opts = {} },
 
-  -- Flash navigation
+  -- f/F/t/T repeat with f and F
+  { "rhysd/clever-f.vim", event = "VeryLazy" },
+
+  -- Jump anywhere: s + 2 letters · S select a treesitter node
   {
     "folke/flash.nvim",
     event = "VeryLazy",
-    opts = {
-      modes = { char = { enabled = false } }
-    },
+    opts = { modes = { char = { enabled = false } } },
     keys = {
-      { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash" },
-      { "S", mode = { "n", "x", "o" }, function() require("flash").treesitter() end, desc = "Flash Treesitter" },
-      { "r", mode = "o", function() require("flash").remote() end, desc = "Remote Flash" },
-      { "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter Search" },
-      { "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle Flash Search" },
+      { "s", mode = { "n", "x", "o" }, function() require("flash").jump() end, desc = "Flash jump" },
+      { "S", mode = { "n", "o" }, function() require("flash").treesitter() end, desc = "Flash treesitter select" },
+      { "r", mode = "o", function() require("flash").remote() end, desc = "Remote flash" },
+      { "R", mode = { "o", "x" }, function() require("flash").treesitter_search() end, desc = "Treesitter search" },
+      { "<c-s>", mode = { "c" }, function() require("flash").toggle() end, desc = "Toggle flash search" },
     },
   },
 
-  -- Surround
+  -- ys / ds / cs surround (visual: S)
+  { "kylechui/nvim-surround", version = "*", event = "VeryLazy", opts = {} },
+
+  -- Auto-close brackets and quotes
+  { "windwp/nvim-autopairs", event = "InsertEnter", opts = { check_ts = true } },
+
+  -- Undo history tree
   {
-    "kylechui/nvim-surround",
-    version = "*", -- Use for stability; omit to use `main` branch for the latest features
-    event = "VeryLazy",
-    config = function()
-      require("nvim-surround").setup({
-        -- Configuration here, or leave empty to use defaults
-      })
-    end
+    "mbbill/undotree",
+    cmd = "UndotreeToggle",
+    keys = { { "<leader>U", "<cmd>UndotreeToggle<cr>", desc = "Undo tree" } },
+    init = function() vim.g.undotree_SetFocusWhenToggle = 1 end,
   },
 
-  -- Autopairs
+  -- Project-wide search & replace with live preview
   {
-    'windwp/nvim-autopairs',
-    event = "InsertEnter",
-    config = true
-    -- use opts = {} for passing setup options
-    -- this is equalent to setup({}) function
-  }
+    "MagicDuck/grug-far.nvim",
+    cmd = "GrugFar",
+    opts = { headerMaxWidth = 80 },
+    keys = {
+      { "<leader>sr", function() require("grug-far").open() end, desc = "Search & replace (project)" },
+      { "<leader>sw", function() require("grug-far").open({ prefills = { search = vim.fn.expand("<cword>") } }) end, desc = "Replace word under cursor" },
+      { "<leader>sf", function() require("grug-far").open({ prefills = { paths = vim.fn.expand("%") } }) end, desc = "Search & replace (this file)" },
+    },
+  },
 }

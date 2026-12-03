@@ -20,15 +20,18 @@ return {
     dashboard.section.header.opts.hl = "Keyword"
 
     dashboard.section.buttons.val = {
-      dashboard.button("f", "  Find File", "<cmd>Telescope find_files<cr>"),
-      dashboard.button("r", "󰈚  Recent Files", "<cmd>Telescope oldfiles<cr>"),
-      dashboard.button("g", "  Live Grep", "<cmd>Telescope live_grep<cr>"),
-      dashboard.button("e", "  File Explorer", "<cmd>NvimTreeToggle<cr>"),
-      dashboard.button("o", "󰏇  Oil File Manager", "<cmd>Oil --float<cr>"),
-      dashboard.button("a", "󱁤  AI Assistant", "<cmd>CodeCompanionChat Toggle<cr>"),
-      dashboard.button("s", "󰦛  Restore Session", "<cmd>lua require('persistence').load()<cr>"),
-      dashboard.button("l", "󰒲  Lazy Plugins", "<cmd>Lazy<cr>"),
-      dashboard.button("q", "  Quit Neovim", "<cmd>qa<cr>"),
+      dashboard.button("f", "  Find file", "<cmd>Telescope find_files<cr>"),
+      dashboard.button("r", "󰈚  Recent files", "<cmd>Telescope oldfiles<cr>"),
+      dashboard.button("g", "󰍉  Live grep", "<cmd>Telescope live_grep<cr>"),
+      dashboard.button("e", "  File explorer", "<cmd>NvimTreeToggle<cr>"),
+      dashboard.button("s", "󰦛  Restore session", "<cmd>lua require('persistence').load()<cr>"),
+      dashboard.button("G", "  LazyGit", "<cmd>lua Snacks.lazygit()<cr>"),
+      dashboard.button("a", "󱙺  AI assistant", "<cmd>CodeCompanionChat Toggle<cr>"),
+      dashboard.button("c", "  Config", "<cmd>Telescope find_files cwd=~/.config/nvim<cr>"),
+      dashboard.button("?", "󰋗  Keymap guide", "<cmd>Guide<cr>"),
+      dashboard.button("m", "󱌢  Mason", "<cmd>Mason<cr>"),
+      dashboard.button("l", "󰒲  Lazy", "<cmd>Lazy<cr>"),
+      dashboard.button("q", "  Quit", "<cmd>qa<cr>"),
     }
 
     for _, button in ipairs(dashboard.section.buttons.val) do
@@ -51,5 +54,14 @@ return {
     dashboard.opts.layout[1].val = 6 -- top padding
 
     require("alpha").setup(dashboard.config)
+
+    vim.api.nvim_create_autocmd("User", {
+      once = true,
+      pattern = "LazyVimStarted",
+      callback = function()
+        dashboard.section.footer.val = get_footer()
+        pcall(vim.cmd.AlphaRedraw)
+      end,
+    })
   end,
 }

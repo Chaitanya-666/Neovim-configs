@@ -36,7 +36,7 @@ end
 return {
   {
     'nvim-telescope/telescope.nvim',
-    branch = '0.1.x',
+    version = false, -- track master (0.1.x is too old for Neovim 0.12)
     cmd = 'Telescope',
     dependencies = {
       'nvim-lua/plenary.nvim',
@@ -58,6 +58,18 @@ return {
       { '<leader>fr', safe_picker('resume'), desc = '[F]ind [R]esume' },
       { '<leader>fo', safe_picker('oldfiles'), desc = '[F]ind [O]ldfiles' },
       { '<leader>fb', safe_picker('buffers'), desc = '[F]ind [B]uffers' },
+      { '<leader>fg', safe_picker('live_grep'), desc = '[F]ind by [G]rep' },
+      { '<leader><space>', safe_picker('find_files'), desc = 'Find files' },
+      { '<leader>fh', safe_picker('help_tags'), desc = '[F]ind [H]elp' },
+      { '<leader>fk', safe_picker('keymaps'), desc = '[F]ind [K]eymaps' },
+      { '<leader>f:', safe_picker('commands'), desc = '[F]ind commands' },
+      { '<leader>fm', safe_picker('marks'), desc = '[F]ind [M]arks' },
+      { '<leader>fq', safe_picker('quickfix'), desc = '[F]ind [Q]uickfix' },
+      { '<leader>fz', safe_picker('colorscheme', { enable_preview = true }), desc = 'Colorschemes' },
+      { '<leader>fc', safe_picker('find_files', { cwd = vim.fn.stdpath('config') }), desc = '[F]ind [C]onfig file' },
+      { '<leader>gc', safe_picker('git_commits'), desc = 'Git commits' },
+      { '<leader>gs', safe_picker('git_status'), desc = 'Git status' },
+      { '<leader>gb', safe_picker('git_branches'), desc = 'Git branches' },
       {
         '<leader>/',
         safe_picker('current_buffer_fuzzy_find', function()
@@ -75,7 +87,9 @@ return {
 
       telescope.setup({
         defaults = {
-          prompt_prefix = " ",
+          prompt_prefix = "    ",
+          sorting_strategy = "ascending",
+          layout_config = { horizontal = { prompt_position = "top", preview_width = 0.55 }, width = 0.87, height = 0.8 },
           selection_caret = " ",
           path_display = { "truncate" },
           -- Enable deep search (search hidden files and folders, but ignore .git)
