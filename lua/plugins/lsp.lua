@@ -138,6 +138,18 @@ return {
         automatic_enable = { exclude = { "rust_analyzer" } },
       })
 
+      -- Snacks.words asks for documentHighlight on every cursor stop. A server error there
+      -- (tsserver's "No Project" while it reloads a project) only means "no highlight this
+      -- time", but Neovim's default handler shows it as a full-screen stack-trace popup.
+      -- Drop errors for this method only; other request errors still surface.
+      vim.lsp.handlers["textDocument/documentHighlight"] = function(err, result, ctx)
+        if err or not result then return end
+        local client = vim.lsp.get_client_by_id(ctx.client_id)
+        if client and ctx.bufnr and vim.api.nvim_buf_is_valid(ctx.bufnr) then
+          vim.lsp.util.buf_highlight_references(ctx.bufnr, result, client.offset_encoding)
+        end
+      end
+
       -- Servers that come from elsewhere (Flutter SDK)
       if vim.fn.executable("dart") == 1 then vim.lsp.enable("dartls") end
 
